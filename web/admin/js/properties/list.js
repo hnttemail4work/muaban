@@ -110,7 +110,7 @@ function renderProperties(properties) {
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
+                    <th>STT</th>
                     <th>Tiêu Đề</th>
                     <th>Giá</th>
                     <th>Địa Chỉ</th>
@@ -122,27 +122,30 @@ function renderProperties(properties) {
             <tbody>
     `;
 
-    pageItems.forEach(prop => {
+    pageItems.forEach((prop, index) => {
         const status = prop.approval_status || 'pending';
         const statusLabel = status === 'approved' ? '✅ Đã Duyệt' : 
                           (status === 'rejected' ? '❌ Từ Chối' : '⏳ Chờ Duyệt');
         const price = formatCurrency(prop.price);
+        const isRejected = status === 'rejected';
+        const sequenceNumber = start + index + 1;
+        const editDisabled = isRejected ? 'disabled' : '';
 
         html += `
             <tr>
-                <td>${prop.id}</td>
+                <td>${sequenceNumber}</td>
                 <td><strong><span class="title-truncate" title="${prop.title}">${prop.title}</span></strong></td>
                 <td>${price}</td>
                 <td>${prop.location}</td>
                 <td>${prop.user_name || 'N/A'}</td>
                 <td><span class="status-badge ${status}">${statusLabel}</span></td>
                 <td style="display: flex; gap: 8px; align-items: center;">
-                    <a href="./properties-detail.html?id=${prop.id}" title="Xem chi tiết" style="color: #2196F3; text-decoration: none; font-size: 18px; cursor: pointer; transition: transform 0.2s;">👁</a>
-                    <a href="./properties-form.html?mode=edit&id=${prop.id}" title="Chỉnh sửa" style="color: #FF9800; text-decoration: none; font-size: 18px; cursor: pointer; transition: transform 0.2s;">✏</a>
+                    <button class="icon-btn view" onclick="window.location.href='./properties-detail.html?id=${prop.id}'" title="Xem chi tiết">👁</button>
+                    <button class="icon-btn edit" ${editDisabled} onclick="${!isRejected ? `window.location.href='./properties-form.html?mode=edit&id=${prop.id}'` : 'return false'}" title="${isRejected ? 'Không thể chỉnh sửa - bất động sản bị từ chối' : 'Chỉnh sửa'}">✏</button>
                     ${status === 'pending' ? `
-                        <button title="Duyệt" onclick="approveProperty(${prop.id})" style="background: none; border: none; color: #4CAF50; font-size: 18px; cursor: pointer; padding: 0; transition: transform 0.2s;">✓</button>
+                        <button class="icon-btn approve" title="Duyệt" onclick="approveProperty(${prop.id})">✓</button>
                     ` : ''}
-                    <button title="Xóa" onclick="deleteProperty(${prop.id})" style="background: none; border: none; color: #f44336; font-size: 18px; cursor: pointer; padding: 0; transition: transform 0.2s;">🗑</button>
+                    <button class="icon-btn delete" title="Xóa" onclick="deleteProperty(${prop.id})">🗑</button>
                 </td>
             </tr>
         `;

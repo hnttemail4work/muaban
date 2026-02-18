@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi Tiết Bất Động Sản</title>
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-layout.css">
     <style>
         .detail-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 30px;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
         }
 
         .detail-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 30px;
+            margin: 10px 0;
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 100%;
         }
 
         .detail-title-section h1 {
@@ -59,6 +63,8 @@
             color: #666;
             font-size: 13px;
             cursor: pointer;
+            display: inline-block;
+            margin-bottom: 20px;
         }
 
         .detail-back:hover {
@@ -85,6 +91,7 @@
         .btn-edit {
             background: #2196F3;
             color: white;
+            text-decoration: none;
         }
 
         .btn-edit:hover {
@@ -235,126 +242,99 @@
             font-size: 13px;
         }
 
-        @media (max-width: 768px) {
-            .detail-container {
-                padding: 15px;
-            }
-
-            .detail-header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .detail-actions {
-                width: 100%;
-            }
-
-            .detail-content {
-                grid-template-columns: 1fr;
-            }
-
-            .detail-image img {
-                height: 250px;
-            }
-
-            .detail-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .detail-value {
-                text-align: left;
-                margin-top: 5px;
-            }
+        .error-message:empty {
+            display: none;
         }
     </style>
 </head>
 <body>
-    <div id="admin_sidebar"></div>
+    <div class="admin-layout">
+        <div id="admin_sidebar"></div>
 
-    <main class="main-content">
-        <div class="detail-container">
-            <a href="./properties.html" class="detail-back">← Quay lại danh sách</a>
+        <div class="admin-content">
+            <div class="detail-container">
+                <a href="./properties.html" class="detail-back">← Quay lại danh sách</a>
 
-            <div id="errorMessage" class="error-message"></div>
+                    <div id="errorMessage" class="error-message"></div>
 
-            <div id="loading" class="loading">Đang tải dữ liệu...</div>
+                <div id="loading" class="loading">Đang tải dữ liệu...</div>
 
-            <div id="detailContent" style="display: none;">
-                <!-- Header with Title, Status and Actions -->
-                <div class="detail-header">
-                    <div class="detail-title-section">
-                        <h1 id="propertyTitle"></h1>
-                        <span id="propertyStatus" class="detail-status"></span>
-                    </div>
-                    <div class="detail-actions" id="actionButtons"></div>
-                </div>
-
-                <!-- Main Content -->
-                <div class="detail-content">
-                    <!-- Image Section -->
-                    <div class="detail-image">
-                        <img id="propertyImage" src="" alt="Property">
+                <div id="detailContent" style="display: none;">
+                    <!-- Header with Title, Status and Actions -->
+                    <div class="detail-header">
+                        <div class="detail-title-section">
+                            <h1 id="propertyTitle"></h1>
+                            <span id="propertyStatus" class="detail-status"></span>
+                        </div>
+                        <div class="detail-actions" id="actionButtons"></div>
                     </div>
 
-                    <!-- Info Sections -->
-                    <div class="detail-sections">
-                        <!-- Basic Info -->
-                        <div class="detail-section">
-                            <h3>Thông Tin Cơ Bản</h3>
-                            <div class="detail-item">
-                                <span class="detail-label">Địa chỉ</span>
-                                <span class="detail-value" id="location"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Giá</span>
-                                <span class="detail-value" id="price"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Kỳ hạn</span>
-                                <span class="detail-value" id="term"></span>
-                            </div>
+                    <!-- Main Content -->
+                    <div class="detail-content">
+                        <!-- Image Section -->
+                        <div class="detail-image">
+                            <img id="propertyImage" src="" alt="Property">
                         </div>
 
-                        <!-- Property Details -->
-                        <div class="detail-section">
-                            <h3>Chi Tiết Bất Động Sản</h3>
-                            <div class="detail-item">
-                                <span class="detail-label">Loại</span>
-                                <span class="detail-value" id="landType"></span>
+                        <!-- Info Sections -->
+                        <div class="detail-sections">
+                            <!-- Basic Info -->
+                            <div class="detail-section">
+                                <h3>Thông Tin Cơ Bản</h3>
+                                <div class="detail-item">
+                                    <span class="detail-label">Địa chỉ</span>
+                                    <span class="detail-value" id="location"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Giá</span>
+                                    <span class="detail-value" id="price"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kỳ hạn</span>
+                                    <span class="detail-value" id="term"></span>
+                                </div>
                             </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Diện tích</span>
-                                <span class="detail-value" id="area"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Chiều dài</span>
-                                <span class="detail-value" id="length"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Chiều rộng</span>
-                                <span class="detail-value" id="width"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Tình trạng pháp lý</span>
-                                <span class="detail-value" id="legalStatus"></span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Mặt tiền</span>
-                                <span class="detail-value" id="frontage"></span>
+
+                            <!-- Property Details -->
+                            <div class="detail-section">
+                                <h3>Chi Tiết Bất Động Sản</h3>
+                                <div class="detail-item">
+                                    <span class="detail-label">Loại</span>
+                                    <span class="detail-value" id="landType"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Diện tích</span>
+                                    <span class="detail-value" id="area"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Chiều dài</span>
+                                    <span class="detail-value" id="length"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Chiều rộng</span>
+                                    <span class="detail-value" id="width"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Tình trạng pháp lý</span>
+                                    <span class="detail-value" id="legalStatus"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Mặt tiền</span>
+                                    <span class="detail-value" id="frontage"></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Description -->
-                <div class="detail-description" id="descriptionSection" style="display: none;">
-                    <h3>Mô Tả Chi Tiết</h3>
-                    <p id="description"></p>
+                    <!-- Description -->
+                    <div class="detail-description" id="descriptionSection" style="display: none;">
+                        <h3>Mô Tả Chi Tiết</h3>
+                        <p id="description"></p>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
 
     <script src="./js/common.js"></script>
     <script>

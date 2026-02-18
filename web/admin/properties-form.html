@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Bất Động Sản</title>
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-layout.css">
     <style>
+
         #imagePlaceholder {
             display: block;
             border: 2px dashed #d0d0d0;
@@ -14,12 +16,13 @@
         }
 
         .form-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 30px;
+            margin: 10px 0;
+            padding: 15px;
             background: white;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 100%;
         }
 
         .form-header {
@@ -253,166 +256,154 @@
         .form-error:empty {
             display: none;
         }
-
-        @media (max-width: 768px) {
-            .form-container {
-                padding: 20px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-actions {
-                flex-direction: column;
-            }
-        }
     </style>
 </head>
 <body>
-    <div id="admin_sidebar"></div>
+    <div class="admin-layout">
+        <div id="admin_sidebar"></div>
 
-    <main class="main-content">
-        <div class="form-container">
-            <div class="form-header">
-                <h1 id="formTitle">Thêm Bất Động Sản Mới</h1>
-                <a href="./properties.html" class="form-back">← Quay lại</a>
+        <div class="admin-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1 id="formTitle">Thêm Bất Động Sản Mới</h1>
+                    <a href="./properties.html" class="form-back">← Quay lại</a>
+                </div>
+
+                <div id="formError" class="form-error"></div>
+
+                <form id="propertyForm">
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <h3>Thông Tin Cơ Bản</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Tiêu đề <span class="required">*</span></label>
+                                <input type="text" id="title" required placeholder="Nhập tiêu đề bất động sản">
+                            </div>
+                            <div class="form-group">
+                                <label>Trạng thái <span class="required">*</span></label>
+                                <select id="status" required disabled>
+                                    <option value="">-- Chọn trạng thái --</option>
+                                    <option value="pending">Chờ duyệt</option>
+                                    <option value="approved">Đã duyệt</option>
+                                    <option value="rejected">Từ chối</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Section -->
+                    <div class="form-section">
+                        <h3>Giá Cả</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Giá (VND) <span class="required">*</span></label>
+                                <input type="number" id="price" required min="0" placeholder="Nhập giá bất động sản">
+                            </div>
+                            <div class="form-group">
+                                <label>Kỳ hạn <span class="required">*</span></label>
+                                <select id="term" required>
+                                    <option value="">-- Chọn kỳ hạn --</option>
+                                    <option value="sale">Bán</option>
+                                    <option value="rent">Cho thuê</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Section -->
+                    <div class="form-section">
+                        <h3>Địa Điểm</h3>
+                        <div class="form-grid full">
+                            <div class="form-group">
+                                <label>Địa chỉ <span class="required">*</span></label>
+                                <input type="text" id="location" required placeholder="Nhập địa chỉ đầy đủ">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Details Section -->
+                    <div class="form-section">
+                        <h3>Chi Tiết Bất Động Sản</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Loại bất động sản <span class="required">*</span></label>
+                                <select id="land_type" required>
+                                    <option value="">-- Chọn loại --</option>
+                                    <option value="residential">Dân Cư</option>
+                                    <option value="commercial">Thương Mại</option>
+                                    <option value="industrial">Công Nghiệp</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Diện tích (m²) <span class="required">*</span></label>
+                                <input type="number" id="area" required min="0" step="0.01" placeholder="Nhập diện tích">
+                            </div>
+                            <div class="form-group">
+                                <label>Chiều dài (m)</label>
+                                <input type="number" id="length" min="0" step="0.01" placeholder="Nhập chiều dài">
+                            </div>
+                            <div class="form-group">
+                                <label>Chiều rộng (m)</label>
+                                <input type="number" id="width" min="0" step="0.01" placeholder="Nhập chiều rộng">
+                            </div>
+                            <div class="form-group">
+                                <label>Tình trạng pháp lý <span class="required">*</span></label>
+                                <select id="legal_status" required>
+                                    <option value="">-- Chọn tình trạng --</option>
+                                    <option value="owned">Sở Hữu</option>
+                                    <option value="lease">Thuê</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Mặt tiền (m)</label>
+                                <input type="number" id="frontage" min="0" step="0.01" placeholder="Nhập mặt tiền">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description Section -->
+                    <div class="form-section">
+                        <h3>Mô Tả</h3>
+                        <div class="form-grid full">
+                            <div class="form-group">
+                                <label>Mô tả chi tiết</label>
+                                <textarea id="description" placeholder="Nhập mô tả bất động sản (tùy chọn)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Section -->
+                    <div class="form-section">
+                        <h3>Hình Ảnh</h3>
+                        <div class="image-upload-zone" onclick="document.getElementById('imageFile').click()">
+                            <div class="image-upload-text">📷 Tải lên hình ảnh</div>
+                            <div class="image-upload-hint">Kéo và thả hoặc nhấp để chọn (JPEG, PNG, tối đa 5MB)</div>
+                            <input type="file" id="imageFile" accept="image/*">
+                        </div>
+                        <div id="imagePlaceholder">
+                            <div style="text-align: center; padding: 20px; color: #999; font-size: 13px;">📋 Chưa có hình ảnh</div>
+                        </div>
+                        <div id="imagePreview">
+                            <img id="previewImg" alt="Preview">
+                            <div class="image-preview-actions">
+                                <button type="button" class="btn-remove" onclick="clearImage()">🗑️ Xóa hình ảnh</button>
+                            </div>
+                        </div>
+                        <div id="imageError"></div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">
+                            <span id="submitText">Lưu Bất Động Sản</span>
+                        </button>
+                        <button type="button" class="btn btn-cancel" onclick="window.location.href='./properties.html'">Hủy</button>
+                    </div>
+                </form>
             </div>
-
-            <div id="formError" class="form-error"></div>
-
-            <form id="propertyForm">
-                <!-- Basic Information Section -->
-                <div class="form-section">
-                    <h3>Thông Tin Cơ Bản</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Tiêu đề <span class="required">*</span></label>
-                            <input type="text" id="title" required placeholder="Nhập tiêu đề bất động sản">
-                        </div>
-                        <div class="form-group">
-                            <label>Trạng thái <span class="required">*</span></label>
-                            <select id="status" required>
-                                <option value="">-- Chọn trạng thái --</option>
-                                <option value="pending">Chờ duyệt</option>
-                                <option value="approved">Đã duyệt</option>
-                                <option value="rejected">Từ chối</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pricing Section -->
-                <div class="form-section">
-                    <h3>Giá Cả</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Giá (VND) <span class="required">*</span></label>
-                            <input type="number" id="price" required min="0" placeholder="Nhập giá bất động sản">
-                        </div>
-                        <div class="form-group">
-                            <label>Kỳ hạn <span class="required">*</span></label>
-                            <select id="term" required>
-                                <option value="">-- Chọn kỳ hạn --</option>
-                                <option value="sale">Bán</option>
-                                <option value="rent">Cho thuê</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Location Section -->
-                <div class="form-section">
-                    <h3>Địa Điểm</h3>
-                    <div class="form-grid full">
-                        <div class="form-group">
-                            <label>Địa chỉ <span class="required">*</span></label>
-                            <input type="text" id="location" required placeholder="Nhập địa chỉ đầy đủ">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Property Details Section -->
-                <div class="form-section">
-                    <h3>Chi Tiết Bất Động Sản</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Loại bất động sản <span class="required">*</span></label>
-                            <select id="land_type" required>
-                                <option value="">-- Chọn loại --</option>
-                                <option value="residential">Dân Cư</option>
-                                <option value="commercial">Thương Mại</option>
-                                <option value="industrial">Công Nghiệp</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Diện tích (m²) <span class="required">*</span></label>
-                            <input type="number" id="area" required min="0" step="0.01" placeholder="Nhập diện tích">
-                        </div>
-                        <div class="form-group">
-                            <label>Chiều dài (m)</label>
-                            <input type="number" id="length" min="0" step="0.01" placeholder="Nhập chiều dài">
-                        </div>
-                        <div class="form-group">
-                            <label>Chiều rộng (m)</label>
-                            <input type="number" id="width" min="0" step="0.01" placeholder="Nhập chiều rộng">
-                        </div>
-                        <div class="form-group">
-                            <label>Tình trạng pháp lý <span class="required">*</span></label>
-                            <select id="legal_status" required>
-                                <option value="">-- Chọn tình trạng --</option>
-                                <option value="owned">Sở Hữu</option>
-                                <option value="lease">Thuê</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Mặt tiền (m)</label>
-                            <input type="number" id="frontage" min="0" step="0.01" placeholder="Nhập mặt tiền">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Description Section -->
-                <div class="form-section">
-                    <h3>Mô Tả</h3>
-                    <div class="form-grid full">
-                        <div class="form-group">
-                            <label>Mô tả chi tiết</label>
-                            <textarea id="description" placeholder="Nhập mô tả bất động sản (tùy chọn)"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Image Section -->
-                <div class="form-section">
-                    <h3>Hình Ảnh</h3>
-                    <div class="image-upload-zone" onclick="document.getElementById('imageFile').click()">
-                        <div class="image-upload-text">📷 Tải lên hình ảnh</div>
-                        <div class="image-upload-hint">Kéo và thả hoặc nhấp để chọn (JPEG, PNG, tối đa 5MB)</div>
-                        <input type="file" id="imageFile" accept="image/*">
-                    </div>
-                    <div id="imagePlaceholder">
-                        <div style="text-align: center; padding: 20px; color: #999; font-size: 13px;">📋 Chưa có hình ảnh</div>
-                    </div>
-                    <div id="imagePreview">
-                        <img id="previewImg" alt="Preview">
-                        <div class="image-preview-actions">
-                            <button type="button" class="btn-remove" onclick="clearImage()">🗑️ Xóa hình ảnh</button>
-                        </div>
-                    </div>
-                    <div id="imageError"></div>
-                </div>
-
-                <!-- Form Actions -->
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-submit">
-                        <span id="submitText">Lưu Bất Động Sản</span>
-                    </button>
-                    <button type="button" class="btn btn-cancel" onclick="window.location.href='./properties.html'">Hủy</button>
-                </div>
-            </form>
         </div>
-    </main>
+    </div>
 
     <script src="./js/common.js"></script>
     <script>

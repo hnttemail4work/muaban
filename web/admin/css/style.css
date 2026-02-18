@@ -410,6 +410,9 @@ body {
 }
 
 /* ===== ADMIN LAYOUT - Properties pages only ===== */
+/* ADMIN SIDEBAR - MOVED TO admin-layout.css */
+/* Old styles commented out - now using admin-layout.css */
+/*
 body:has(#admin_sidebar) {
     display: flex;
     min-height: 100vh;
@@ -488,6 +491,7 @@ body:has(#admin_sidebar) {
     outline: none;
     box-shadow: none;
 }
+*/
 
 /* ===== TOAST NOTIFICATIONS ===== */
 .toast-container {

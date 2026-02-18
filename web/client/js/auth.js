@@ -58,10 +58,11 @@ function redirectAfterLogin() {
     const user = getCurrentUser();
     const role = user.role;
     
-    if (role === 'admin') {
-        window.location.href = 'http://localhost:8000/web/admin/dashboard.html';
+    if (role === 'admin' || role === 'saler') {
+        window.location.href = 'http://localhost:3000/admin/dashboard.html';
     } else {
-        window.location.href = 'http://localhost:8000/web/client/index.html';
+        // User role - vào trang danh sách bất động sản
+        window.location.href = 'http://localhost:4000/listings/products.html';
     }
 }
 

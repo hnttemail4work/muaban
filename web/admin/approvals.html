@@ -6,106 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Duyệt Bài - Admin Panel</title>
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-layout.css">
     <style>
-        .admin-layout {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            height: 100vh;
-            overflow: hidden;
-            gap: 0;
-        }
-
-        .admin-sidebar {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            height: 100vh;
-            overflow-y: auto;
-            overflow-x: hidden;
-        }
-
-        .admin-sidebar h2 {
-            margin-top: 0;
-            font-size: 20px;
-            margin-bottom: 30px;
-        }
-
-        .admin-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .admin-menu a {
-            display: block;
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-            padding: 12px 15px;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .admin-menu a:hover,
-        .admin-menu a.active {
-            background: rgba(255,255,255,0.2);
-            color: white;
-        }
-
-        .logout-section {
-            position: sticky;
-            bottom: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding-top: 10px;
-            margin-left: -20px;
-            margin-right: -20px;
-            margin-bottom: -20px;
-            padding-left: 20px;
-            padding-right: 20px;
-            padding-bottom: 20px;
-        }
-
-        .btn-logout {
-            width: 100%;
-            padding: 10px;
-            background: rgba(255,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.5);
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .btn-logout:hover {
-            background: rgba(255,0,0,0.5);
-        }
-
-        .admin-sidebar .logo {
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .admin-content {
-            padding: 30px;
-            background: #f5f5f5;
-            overflow-y: auto;
-            height: 100vh;
-        }
-
-        .section {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-
-        .section h1 {
-            margin: 0 0 20px 0;
-        }
-
         .property-card {
             border: 1px solid #ddd;
             border-radius: 8px;
@@ -242,37 +144,11 @@
         .logout-btn:hover {
             background: #d32f2f;
         }
-
-        @media (max-width: 768px) {
-            .admin-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .admin-sidebar {
-                display: none;
-            }
-
-            .property-info {
-                grid-template-columns: auto auto;
-            }
-        }
     </style>
 </head>
 <body>
     <div class="admin-layout">
-        <aside class="admin-sidebar">
-            <div class="logo">🏠 RealEstate Admin</div>
-            <nav class="admin-menu">
-                <a href="./dashboard.html" class="menu-item" data-page="dashboard">📊 Dashboard</a>
-                <a href="./users.html" class="menu-item" data-page="users">👥 Người Dùng</a>
-                <a href="./approvals.html" class="menu-item" data-page="approvals">✅ Phê Duyệt</a>
-                <a href="./properties.html" class="menu-item" data-page="properties">🏢 Bất Động Sản</a>
-                <a href="./activity.html" class="menu-item" data-page="activity">📋 Hoạt Động</a>
-            </nav>
-            <div class="logout-section">
-                <button onclick="logout()" class="btn-logout">🚪 Đăng Xuất</button>
-            </div>
-        </aside>
+        <div id="admin_sidebar"></div>
 
         <div class="admin-content">
             <div class="section">
@@ -334,6 +210,7 @@
         let currentRejectId = null;
 
         window.addEventListener('load', () => {
+            loadAdminSidebar('approvals');
             const token = localStorage.getItem('auth_token');
             if (!token) {
                 window.location.href = 'http://localhost:8000/web/admin/login.html';
@@ -532,22 +409,6 @@
                 minimumFractionDigits: 0
             }).format(price);
         }
-
-        // Set active menu based on current page
-        function setActiveMenu() {
-            const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
-            document.querySelectorAll('.admin-menu a').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-page') === currentPage || (currentPage === '' && link.getAttribute('data-page') === 'approvals')) {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        // Call setActiveMenu when page loads
-        window.addEventListener('load', () => {
-            setActiveMenu();
-        });
 
     </script>
 </body>

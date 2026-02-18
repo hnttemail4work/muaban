@@ -1,0 +1,419 @@
+/* ADMIN LAYOUT - Shared styles for all admin pages with sidebar */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100vw;
+    max-width: 100vw;
+    background: #f5f5f5;
+}
+
+/* ===== ADMIN LAYOUT STRUCTURE ===== */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    max-width: 100vw;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+/* ===== ADMIN SIDEBAR ===== */
+.admin-sidebar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    width: 220px;
+    min-width: 220px;
+    flex-shrink: 0;
+    /* Hide scrollbar for all browsers */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.admin-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.admin-sidebar h2 {
+    margin-top: 0;
+    font-size: 20px;
+    margin-bottom: 30px;
+    flex-shrink: 0;
+}
+
+.admin-sidebar .logo {
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+.admin-menu a,
+.admin-menu .menu-item {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.admin-menu a:hover,
+.admin-menu a.active,
+.admin-menu .menu-item:hover,
+.admin-menu .menu-item.active {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.logout-section {
+    margin-top: auto;
+    padding-top: 10px;
+    flex-shrink: 0;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-logout:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===== ADMIN CONTENT ===== */
+.admin-content {
+    flex: 1;
+    padding: 15px;
+    background: #f5f5f5;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100vh;
+    width: 100%;
+    max-width: calc(100vw - 220px);
+    min-width: 0;
+}
+
+/* Hide scrollbar for content area - keep functionality */
+.admin-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.admin-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-content::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+.admin-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.3);
+}
+
+.admin-content > * {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Section containers - shared across all admin pages */
+.section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 10px 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.section h1,
+.section h2 {
+    margin: 0 0 15px 0;
+    word-wrap: break-word;
+}
+
+.section ul {
+    line-height: 2;
+    margin-left: 20px;
+}
+
+.section li {
+    margin-bottom: 10px;
+}
+
+/* Section content wrapper for horizontal scroll */
+.section > table,
+.section > div {
+    min-width: 0;
+}
+
+/* Admin header (dashboard, activity pages) */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 10px 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Form and content containers */
+.form-container,
+.property-container,
+.detail-container,
+.admin-cards {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 0;
+}
+
+/* Tables full width */
+table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Table wrapper for scroll on small screens */
+@media (max-width: 900px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    table thead,
+    table tbody {
+        display: table;
+        width: 100%;
+    }
+}
+
+/* Ensure no element overflows */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive buttons and filters */
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn,
+.btn-filter,
+.btn-primary,
+.btn-secondary {
+    white-space: nowrap;
+}
+
+/* Responsive helpers */
+@media (max-width: 1200px) {
+    table {
+        font-size: 12px;
+    }
+    
+    table th,
+    table td {
+        padding: 8px 6px;
+    }
+    
+    .admin-cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 900px) {
+    table {
+        font-size: 11px;
+    }
+    
+    table th,
+    table td {
+        padding: 6px 4px;
+    }
+    
+    .section {
+        padding: 10px;
+    }
+    
+    .admin-cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Large screens - default handled above */
+
+/* When DevTools is open or medium screens */
+@media (max-width: 1400px) {
+    .admin-sidebar {
+        width: 180px;
+        min-width: 180px;
+        padding: 12px;
+        gap: 10px;
+    }
+    
+    .admin-content {
+        max-width: calc(100vw - 180px);
+        padding: 12px;
+    }
+    
+    .admin-sidebar .logo {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+    
+    .admin-menu a,
+    .admin-menu .menu-item {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Tablet and medium screens */
+@media (max-width: 1200px) {
+    .admin-sidebar {
+        width: 150px;
+        min-width: 150px;
+        padding: 10px;
+        gap: 8px;
+    }
+    
+    .admin-content {
+        max-width: calc(100vw - 150px);
+        padding: 10px;
+    }
+    
+    .admin-sidebar .logo {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    
+    .admin-menu a,
+    .admin-menu .menu-item {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Small screens and tablets */
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 60px;
+        min-width: 60px;
+        padding: 10px 5px;
+    }
+    
+    .admin-content {
+        max-width: calc(100vw - 60px);
+        padding: 10px;
+    }
+    
+    .logo-text,
+    .menu-text {
+        display: none;
+    }
+    
+    .admin-sidebar .logo {
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .admin-menu a,
+    .admin-menu .menu-item {
+        padding: 12px 5px;
+        text-align: center;
+        font-size: 20px;
+    }
+    
+    .btn-logout {
+        font-size: 20px;
+        padding: 10px 5px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        display: none;
+    }
+    
+    .admin-content {
+        min-height: 100vh;
+        max-width: 100vw;
+        padding: 10px;
+    }
+    
+    .admin-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
