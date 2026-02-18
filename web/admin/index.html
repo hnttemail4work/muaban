@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Real Estate Market</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <script>
+        // Inline auth functions
+        function isAuthenticated() {
+            return !!localStorage.getItem('auth_token');
+        }
+        
+        function getCurrentUser() {
+            return {
+                id: localStorage.getItem('user_id'),
+                name: localStorage.getItem('user_name'),
+                email: localStorage.getItem('user_email'),
+                role: localStorage.getItem('user_role'),
+                token: localStorage.getItem('auth_token')
+            };
+        }
+        
+        // Check auth & role
+        window.addEventListener('load', () => {
+            const user = getCurrentUser();
+            if (!user || !user.token || user.role !== 'admin') {
+                window.location.href = 'http://localhost:8000/web/admin/login.html';
+                return;
+            }
+            // Redirect to dashboard
+            window.location.href = './dashboard.html';
+        });
+    </script>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>🔄 Đang chuyển hướng...</h1>
+        <p>Vui lòng chờ...</p>
+    </div>
+</body>
+</html>

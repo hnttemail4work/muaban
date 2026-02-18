@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Real Estate Market</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="auth-page login-page">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>🏠 RealEstate Admin</h1>
+                    <h2>Đăng Nhập</h2>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="admin@email.com" required>
+                        <span class="error" id="email_error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Nhập password" required>
+                        <span class="error" id="password_error"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Đăng Nhập Admin</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>🔑 Sử dụng tài khoản admin được cấp sẵn</p>
+                    <p><a href="http://localhost:4000/login.html">Quay về trang user</a></p>
+                </div>
+            </div>
+
+            <div id="response" class="response-box" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:8000/api/auth?action=admin-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    localStorage.setItem('auth_token', result.token);
+                    localStorage.setItem('user_id', result.user.id);
+                    localStorage.setItem('user_name', result.user.name);
+                    localStorage.setItem('user_email', result.user.email);
+                    localStorage.setItem('user_role', result.user.role);
+
+                    showSuccess('✅ Đăng nhập thành công!');
+                    setTimeout(() => {
+                        window.location.href = './properties.html';
+                    }, 800);
+                } else {
+                    showError(result.message || 'Đăng nhập thất bại');
+                }
+            } catch (error) {
+                showError('❌ Lỗi kết nối: ' + error.message);
+            }
+        });
+
+        function showError(message) {
+            const box = document.getElementById('response');
+            box.innerHTML = `<div class="alert alert-error">${message}</div>`;
+            box.style.display = 'block';
+        }
+
+        function showSuccess(message) {
+            const box = document.getElementById('response');
+            box.innerHTML = `<div class="alert alert-success">${message}</div>`;
+            box.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .message.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Tạo Tài Khoản Admin</h1>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name">Tên</label>
+                <input type="text" id="name" required placeholder="Nhập tên của bạn">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="admin@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" required placeholder="Tối thiểu 6 ký tự">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Điện thoại</label>
+                <input type="tel" id="phone" placeholder="(Tùy chọn)">
+            </div>
+
+            <button type="submit">Đăng Ký Admin</button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div class="link">
+            Đã có tài khoản? <a href="./login.html">Đăng nhập</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value,
+                phone: document.getElementById('phone').value.trim(),
+                role: 'admin'
+            };
+
+            try {
+                const response = await fetch('http://localhost:8000/api/auth?action=register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showSuccess('✅ Đăng ký thành công! Admin đầu tiên được tự động duyệt. Chuyển hướng...');
+                    localStorage.setItem('auth_token', result.token);
+                    localStorage.setItem('user_id', result.user_id);
+                    localStorage.setItem('user_role', 'admin');
+                    setTimeout(() => {
+                        window.location.href = './login.html';
+                    }, 1500);
+                } else {
+                    showError(result.message || 'Đăng ký thất bại');
+                }
+            } catch (error) {
+                showError('❌ Lỗi kết nối: ' + error.message);
+            }
+        });
+
+        function showError(message) {
+            const msg = document.getElementById('message');
+            msg.textContent = message;
+            msg.className = 'message error';
+            msg.style.display = 'block';
+        }
+
+        function showSuccess(message) {
+            const msg = document.getElementById('message');
+            msg.textContent = message;
+            msg.className = 'message success';
+            msg.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

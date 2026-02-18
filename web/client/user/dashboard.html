@@ -1,0 +1,110 @@
+<!-- ../user/dashboard.html -->
+<!-- Dashboard page (sau khi login) -->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Real Estate Market</title>
+    <link rel="stylesheet" href="../../shared/css/style.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="container">
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <h1>🏢 Real Estate Market</h1>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="../listings/products.html" style="text-decoration: none; color: #667eea; font-weight: 500;">🏠 Xem Bất Động Sản</a>
+                    <span id="user_name" style="color: #666;"></span>
+                    <button onclick="logout()" class="btn btn-danger" style="padding: 8px 12px;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="welcome-section">
+                <h2>👋 Chào mừng, <span id="greeting_name"></span>!</h2>
+                <p>Bạn đã đăng nhập thành công.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📊 Thông Tin Cá Nhân</h3>
+                    <div class="card-content">
+                        <p><strong>ID:</strong> <span id="user_id"></span></p>
+                        <p><strong>Email:</strong> <span id="user_email"></span></p>
+                    </div>
+                    <button onclick="goToProfile()" class="btn btn-secondary">Xem Chi Tiết</button>
+                </div>
+
+                <div class="card">
+                    <h3>📍 Mua Bán Đất</h3>
+                    <div class="card-content">
+                        <p>Xem danh sách các lô đất đang bán.</p>
+                    </div>
+                    <button onclick="goToLandBuySell()" class="btn btn-primary">Xem Danh Sách</button>
+                </div>
+
+                <div class="card">
+                    <h3>📍 Cho Thuê Đất</h3>
+                    <div class="card-content">
+                        <p>Xem danh sách các lô đất cho thuê.</p>
+                    </div>
+                    <button onclick="goToLandRental()" class="btn btn-primary">Xem Danh Sách</button>
+                </div>
+
+                <div class="card">
+                    <h3>📞 Liên Hệ Chúng Tôi</h3>
+                    <div class="card-content">
+                        <p>Hỗ trợ 24/7</p>
+                        <p>Email: support@realestatemarket.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check auth on load
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+
+            // Load user info
+            const name = localStorage.getItem('user_name') || 'User';
+            const email = localStorage.getItem('user_email') || 'N/A';
+            const id = localStorage.getItem('user_id') || 'N/A';
+            
+            document.getElementById('user_name').textContent = name;
+            document.getElementById('greeting_name').textContent = name;
+            document.getElementById('user_email').textContent = email;
+            document.getElementById('user_id').textContent = id;
+        });
+
+        function logout() {
+            if (confirm('Bạn chắc muốn đăng xuất?')) {
+                localStorage.clear();
+                window.location.href = '../auth/login.html';
+            }
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToLandBuySell() {
+            window.location.href = '../listings/products.html';
+        }
+
+        function goToLandRental() {
+            window.location.href = '../listings/products.html';
+        }
+    </script>
+</body>
+</html>

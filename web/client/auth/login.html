@@ -1,0 +1,108 @@
+<!-- pages/auth/login.html -->
+<!-- Login page standalone -->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Real Estate Market</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-page login-page">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>🏢 Real Estate Market</h1>
+                    <h2>Đăng Nhập</h2>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        <span class="error" id="email_error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Nhập password" required>
+                        <span class="error" id="password_error"></span>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Lưu tôi trong 7 ngày</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Đăng Nhập</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+                    <p><a href="#forgot">Quên password?</a></p>
+                </div>
+            </div>
+
+            <div id="response" class="response-box" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:8000/api/auth?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Save token and user info
+                    localStorage.setItem('auth_token', result.token);
+                    localStorage.setItem('user_id', result.user.id);
+                    localStorage.setItem('user_name', result.user.name);
+                    localStorage.setItem('user_email', result.user.email);
+                    localStorage.setItem('user_role', result.role || 'user');
+                    
+                    // Show success
+                    showSuccess('✅ Đăng nhập thành công! Chuyển hướng...');
+                    
+                    // Redirect based on role after 1sec
+                    setTimeout(() => {
+                        redirectAfterLogin();
+                    }, 1000);
+                } else {
+                    showError(result.message);
+                }
+            } catch (error) {
+                showError('❌ Lỗi kết nối: ' + error.message);
+            }
+        });
+
+        function showError(message) {
+            const box = document.getElementById('response');
+            box.innerHTML = `<div class="alert alert-error">${message}</div>`;
+            box.style.display = 'block';
+        }
+
+        function showSuccess(message) {
+            const box = document.getElementById('response');
+            box.innerHTML = `<div class="alert alert-success">${message}</div>`;
+            box.style.display = 'block';
+        }
+    </script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

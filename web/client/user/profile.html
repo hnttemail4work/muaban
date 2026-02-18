@@ -1,0 +1,88 @@
+<!-- ../user/profile.html -->
+<!-- User profile page -->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Real Estate Market</title>
+    <link rel="stylesheet" href="../../shared/css/style.css">
+</head>
+    <nav class="navbar">
+        <div class="container">
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <h1>🏢 Real Estate Market</h1>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="../listings/land-buy-sell.html" style="text-decoration: none; color: #667eea; font-weight: 500;">📍 Mua Bán Đất</a>
+                    <a href="../listings/land-rental.html" style="text-decoration: none; color: #667eea; font-weight: 500;">📍 Cho Thuê Đất</a>
+                    <a href="dashboard.html" style="text-decoration: none; color: #667eea; font-weight: 500;">📊 Dashboard</a>
+                    <button onclick="logout()" class="btn btn-danger" style="padding: 8px 12px;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+        <div class="profile">
+            <div class="profile-header">
+                <div class="avatar" id="avatar">A</div>
+                <div class="profile-info">
+                    <h2 id="profile_name"></h2>
+                    <p id="profile_email"></p>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="info-section">
+                    <h3>Thông Tin Cá Nhân</h3>
+                    <div class="info-item">
+                        <label>User ID:</label>
+                        <span id="profile_id"></span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span id="profile_email_info"></span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary">Chỉnh Sửa Thông Tin</button>
+                    <button class="btn btn-secondary">Đổi Password</button>
+                    <button onclick="logout()" class="btn btn-danger">Đăng Xuất</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem('auth_token');
+            if (!token) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+
+            // Load profile data
+            const name = localStorage.getItem('user_name') || 'User';
+            const email = localStorage.getItem('user_email') || 'N/A';
+            const id = localStorage.getItem('user_id') || 'N/A';
+            
+            document.getElementById('profile_name').textContent = name;
+            document.getElementById('profile_email').textContent = email;
+            document.getElementById('profile_id').textContent = id;
+            document.getElementById('profile_email_info').textContent = email;
+            document.getElementById('profile_token').textContent = token;
+            
+            // Avatar initials
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('avatar').textContent = initials;
+        });
+
+        function logout() {
+            if (confirm('Đăng xuất?')) {
+                localStorage.clear();
+                window.location.href = '../auth/login.html';
+            }
+        }
+    </script>
+</body>
+</html>

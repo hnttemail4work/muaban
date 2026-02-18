@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Bất Động Sản</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        #imagePlaceholder {
+            display: block;
+            border: 2px dashed #d0d0d0;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .form-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .form-back {
+            color: #666;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-back:hover {
+            color: #333;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 4px rgba(76, 175, 80, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input[type="number"] {
+            text-align: right;
+        }
+
+        .image-upload-zone {
+            border: 2px dashed #d0d0d0;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload-zone:hover {
+            border-color: #4CAF50;
+            background: #f0f8f5;
+        }
+
+        .image-upload-zone.dragover {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+
+        .image-upload-zone input {
+            display: none;
+        }
+
+        .image-upload-text {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .image-upload-hint {
+            font-size: 12px;
+            color: #999;
+        }
+
+        #imagePreview {
+            display: none;
+            margin-top: 15px;
+        }
+
+        #previewImg {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .image-preview-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .image-preview-actions button {
+            padding: 6px 12px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-remove {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-remove:hover {
+            background: #c0392b;
+        }
+
+        #imageError {
+            display: none;
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: #4CAF50;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            background: #45a049;
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        #loadingSpinner {
+            display: none;
+            margin-right: 8px;
+        }
+
+        .form-error {
+            background: #ffebee;
+            border: 1px solid #e74c3c;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .form-error:empty {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="admin_sidebar"></div>
+
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-header">
+                <h1 id="formTitle">Thêm Bất Động Sản Mới</h1>
+                <a href="./properties.html" class="form-back">← Quay lại</a>
+            </div>
+
+            <div id="formError" class="form-error"></div>
+
+            <form id="propertyForm">
+                <!-- Basic Information Section -->
+                <div class="form-section">
+                    <h3>Thông Tin Cơ Bản</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tiêu đề <span class="required">*</span></label>
+                            <input type="text" id="title" required placeholder="Nhập tiêu đề bất động sản">
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái <span class="required">*</span></label>
+                            <select id="status" required>
+                                <option value="">-- Chọn trạng thái --</option>
+                                <option value="pending">Chờ duyệt</option>
+                                <option value="approved">Đã duyệt</option>
+                                <option value="rejected">Từ chối</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Section -->
+                <div class="form-section">
+                    <h3>Giá Cả</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Giá (VND) <span class="required">*</span></label>
+                            <input type="number" id="price" required min="0" placeholder="Nhập giá bất động sản">
+                        </div>
+                        <div class="form-group">
+                            <label>Kỳ hạn <span class="required">*</span></label>
+                            <select id="term" required>
+                                <option value="">-- Chọn kỳ hạn --</option>
+                                <option value="sale">Bán</option>
+                                <option value="rent">Cho thuê</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Section -->
+                <div class="form-section">
+                    <h3>Địa Điểm</h3>
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label>Địa chỉ <span class="required">*</span></label>
+                            <input type="text" id="location" required placeholder="Nhập địa chỉ đầy đủ">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Details Section -->
+                <div class="form-section">
+                    <h3>Chi Tiết Bất Động Sản</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Loại bất động sản <span class="required">*</span></label>
+                            <select id="land_type" required>
+                                <option value="">-- Chọn loại --</option>
+                                <option value="residential">Dân Cư</option>
+                                <option value="commercial">Thương Mại</option>
+                                <option value="industrial">Công Nghiệp</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Diện tích (m²) <span class="required">*</span></label>
+                            <input type="number" id="area" required min="0" step="0.01" placeholder="Nhập diện tích">
+                        </div>
+                        <div class="form-group">
+                            <label>Chiều dài (m)</label>
+                            <input type="number" id="length" min="0" step="0.01" placeholder="Nhập chiều dài">
+                        </div>
+                        <div class="form-group">
+                            <label>Chiều rộng (m)</label>
+                            <input type="number" id="width" min="0" step="0.01" placeholder="Nhập chiều rộng">
+                        </div>
+                        <div class="form-group">
+                            <label>Tình trạng pháp lý <span class="required">*</span></label>
+                            <select id="legal_status" required>
+                                <option value="">-- Chọn tình trạng --</option>
+                                <option value="owned">Sở Hữu</option>
+                                <option value="lease">Thuê</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mặt tiền (m)</label>
+                            <input type="number" id="frontage" min="0" step="0.01" placeholder="Nhập mặt tiền">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description Section -->
+                <div class="form-section">
+                    <h3>Mô Tả</h3>
+                    <div class="form-grid full">
+                        <div class="form-group">
+                            <label>Mô tả chi tiết</label>
+                            <textarea id="description" placeholder="Nhập mô tả bất động sản (tùy chọn)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Section -->
+                <div class="form-section">
+                    <h3>Hình Ảnh</h3>
+                    <div class="image-upload-zone" onclick="document.getElementById('imageFile').click()">
+                        <div class="image-upload-text">📷 Tải lên hình ảnh</div>
+                        <div class="image-upload-hint">Kéo và thả hoặc nhấp để chọn (JPEG, PNG, tối đa 5MB)</div>
+                        <input type="file" id="imageFile" accept="image/*">
+                    </div>
+                    <div id="imagePlaceholder">
+                        <div style="text-align: center; padding: 20px; color: #999; font-size: 13px;">📋 Chưa có hình ảnh</div>
+                    </div>
+                    <div id="imagePreview">
+                        <img id="previewImg" alt="Preview">
+                        <div class="image-preview-actions">
+                            <button type="button" class="btn-remove" onclick="clearImage()">🗑️ Xóa hình ảnh</button>
+                        </div>
+                    </div>
+                    <div id="imageError"></div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit">
+                        <span id="submitText">Lưu Bất Động Sản</span>
+                    </button>
+                    <button type="button" class="btn btn-cancel" onclick="window.location.href='./properties.html'">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="./js/common.js"></script>
+    <script>
+        let selectedImage = null;
+        let imageCleared = false;
+        let isEditMode = false;
+        let propertyId = null;
+
+        // Parse URL parameters
+        function getUrlParam(param) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(param);
+        }
+
+        // Initialize form
+        async function initForm() {
+            const mode = getUrlParam('mode');
+            const id = getUrlParam('id');
+
+            if (mode === 'edit' && id) {
+                isEditMode = true;
+                propertyId = id;
+                document.getElementById('formTitle').textContent = 'Chỉnh Sửa Bất Động Sản';
+                document.getElementById('submitText').textContent = 'Cập Nhật';
+                await loadPropertyData(id);
+            }
+
+            loadAdminSidebar('properties');
+            setupImageUpload();
+            setupFormSubmit();
+        }
+
+        // Load existing property data
+        async function loadPropertyData(id) {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`http://localhost:8000/api/admin?action=get-property&property_id=${id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    showError('Lỗi kết nối API: ' + response.status);
+                    return;
+                }
+
+                const data = await response.json();
+                if (data.status === 'error') {
+                    showError(data.error || 'Không thể tải dữ liệu bất động sản');
+                    return;
+                }
+
+                const prop = data.data;
+                document.getElementById('title').value = prop.title || '';
+                document.getElementById('price').value = prop.price || '';
+                document.getElementById('location').value = prop.location || '';
+                document.getElementById('area').value = prop.area || '';
+                document.getElementById('length').value = prop.length || '';
+                document.getElementById('width').value = prop.width || '';
+                document.getElementById('land_type').value = prop.land_type || '';
+                document.getElementById('legal_status').value = prop.legal_status || '';
+                document.getElementById('term').value = prop.term || '';
+                document.getElementById('frontage').value = prop.frontage || '';
+                document.getElementById('description').value = prop.description || '';
+                document.getElementById('status').value = prop.status || prop.approval_status || 'pending';
+
+                // Load image if exists
+                if (prop.image_url) {
+                    selectedImage = prop.image_url;
+                    document.getElementById('previewImg').src = selectedImage;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('imagePlaceholder').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Load property error:', error);
+                showError('Lỗi khi tải dữ liệu: ' + error.message);
+            }
+        }
+
+        // Setup image upload
+        function setupImageUpload() {
+            const imageFile = document.getElementById('imageFile');
+            const uploadZone = document.querySelector('.image-upload-zone');
+
+            imageFile.addEventListener('change', handleImageUpload);
+
+            // Drag and drop
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    imageFile.files = files;
+                    handleImageUpload({ target: { files } });
+                }
+            });
+        }
+
+        // Handle image upload
+        async function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showImageError('❌ Vui lòng chọn file hình ảnh hợp lệ');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showImageError('❌ Hình ảnh không được vượt quá 5MB');
+                return;
+            }
+
+            try {
+                selectedImage = await compressImage(file);
+                imageCleared = false;
+                document.getElementById('previewImg').src = selectedImage;
+                document.getElementById('imagePreview').style.display = 'block';
+                document.getElementById('imageError').style.display = 'none';
+            } catch (error) {
+                console.error('Image compress error:', error);
+                showImageError('❌ Không thể xử lý hình ảnh');
+            }
+        }
+
+        // Compress image
+        function compressImage(file) {
+            const maxWidth = 1200;
+            const maxHeight = 800;
+            const quality = 0.8;
+
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width, maxHeight / img.height);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(dataUrl);
+                    };
+                    img.onerror = () => reject(new Error('Invalid image'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('File read failed'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Clear image
+        function clearImage() {
+            selectedImage = null;
+            imageCleared = true;
+            document.getElementById('imageFile').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imagePlaceholder').style.display = 'block';
+            document.getElementById('imageError').style.display = 'none';
+        }
+
+        // Show image error
+        function showImageError(message) {
+            document.getElementById('imageError').textContent = message;
+            document.getElementById('imageError').style.display = 'block';
+            selectedImage = null;
+        }
+
+        // Setup form submit
+        function setupFormSubmit() {
+            document.getElementById('propertyForm').addEventListener('submit', handleFormSubmit);
+        }
+
+        // Handle form submit
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            clearError();
+
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang xử lý...';
+
+            try {
+                const formData = {
+                    title: document.getElementById('title').value,
+                    price: parseInt(document.getElementById('price').value),
+                    location: document.getElementById('location').value,
+                    area: parseFloat(document.getElementById('area').value),
+                    length: parseFloat(document.getElementById('length').value) || 0,
+                    width: parseFloat(document.getElementById('width').value) || 0,
+                    land_type: document.getElementById('land_type').value,
+                    legal_status: document.getElementById('legal_status').value,
+                    term: document.getElementById('term').value,
+                    frontage: parseFloat(document.getElementById('frontage').value) || 0,
+                    description: document.getElementById('description').value,
+                    status: document.getElementById('status').value
+                };
+
+                if (selectedImage && !imageCleared) {
+                    formData.image_url = selectedImage;
+                } else if (imageCleared) {
+                    formData.image_url = null;
+                }
+
+                let result;
+                if (isEditMode) {
+                    formData.property_id = propertyId;
+                    result = await apiCall('update-property', 'PUT', formData);
+                } else {
+                    // For admin creating property, use admin's user_id (which is admin_id)
+                    formData.user_id = parseInt(localStorage.getItem('user_id')) || 1;
+                    result = await apiCall('create-property', 'POST', formData);
+                }
+
+                if (result.error) {
+                    showError(result.error);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = isEditMode ? 'Cập Nhật' : 'Lưu Bất Động Sản';
+                } else {
+                    showAlert(`✅ ${isEditMode ? 'Cập nhật' : 'Tạo'} bất động sản thành công!`, 'success');
+                    setTimeout(() => {
+                        window.location.href = './properties.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.error('Form submit error:', error);
+                showError('Lỗi: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = isEditMode ? 'Cập Nhật' : 'Lưu Bất Động Sản';
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('formError').textContent = '❌ ' + message;
+        }
+
+        function clearError() {
+            document.getElementById('formError').textContent = '';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initForm);
+    </script>
+</body>
+</html>

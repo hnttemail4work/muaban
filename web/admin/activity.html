@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoat Dong - RealEstate Admin</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+            overflow: hidden;
+            gap: 0;
+        }
+
+        .admin-sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .admin-sidebar .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-menu a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .logout-section {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding-top: 10px;
+            margin-left: -20px;
+            margin-right: -20px;
+            margin-bottom: -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,0,0,0.5);
+        }
+
+        .admin-main {
+            padding: 30px;
+            background: #f5f5f5;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .activity-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-meta {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .truncate {
+            display: inline-block;
+            max-width: 420px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: bottom;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="logo">🏠 RealEstate Admin</div>
+            <nav class="admin-menu">
+                <a href="./dashboard.html" class="menu-item" data-page="dashboard">📊 Dashboard</a>
+                <a href="./users.html" class="menu-item" data-page="users">👥 Người Dùng</a>
+                <a href="./approvals.html" class="menu-item" data-page="approvals">✅ Phê Duyệt</a>
+                <a href="./properties.html" class="menu-item" data-page="properties">🏢 Bất Động Sản</a>
+                <a href="./activity.html" class="menu-item" data-page="activity">📋 Hoạt Động</a>
+            </nav>
+            <div class="logout-section">
+                <button onclick="logout()" class="btn-logout">🚪 Đăng Xuất</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>📋 Hoạt Động Gần Đây</h1>
+            </div>
+
+            <div class="section">
+                <div id="activity_list">
+                    <p style="color: #999; text-align: center; padding: 20px;">Dang tai...</p>
+                </div>
+                <div id="activity_pagination" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./js/common.js"></script>
+    <script>
+        let currentPage = 1;
+        const pageSize = 5;
+
+        function setActiveMenu() {
+            const currentPageName = window.location.pathname.split('/').pop().replace('.html', '');
+            document.querySelectorAll('.admin-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === currentPageName) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function mapAction(action) {
+            switch (action) {
+                case 'approve': return 'Duyet bai';
+                case 'reject': return 'Tu choi';
+                case 'create-property': return 'Tao bai';
+                case 'update-property': return 'Cap nhat bai';
+                case 'delete-property': return 'Xoa bai';
+                case 'approve-user': return 'Duyet user';
+                case 'reject-user': return 'Tu choi user';
+                case 'change-password': return 'Doi mat khau';
+                default: return action || 'Hoat dong';
+            }
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.getElementById('activity_pagination');
+            if (!container) return;
+
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const prevDisabled = currentPage <= 1 ? 'disabled' : '';
+            const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
+
+            let html = `
+                <button class="page-btn" ${prevDisabled} onclick="loadActivity(${currentPage - 1})">«</button>
+            `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                const active = i === currentPage ? 'active' : '';
+                html += `<button class="page-btn ${active}" onclick="loadActivity(${i})">${i}</button>`;
+            }
+
+            html += `
+                <button class="page-btn" ${nextDisabled} onclick="loadActivity(${currentPage + 1})">»</button>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function renderActivity(items) {
+            const container = document.getElementById('activity_list');
+            if (!container) return;
+
+            if (!items.length) {
+                container.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">Khong co hoat dong</p>';
+                return;
+            }
+
+            let html = '';
+            items.forEach(item => {
+                const actionLabel = mapAction(item.action);
+                const actor = item.admin_name || 'N/A';
+                const target = item.property_title || item.user_name || 'N/A';
+                const when = new Date(item.created_at).toLocaleString('vi-VN');
+
+                html += `
+                    <div class="activity-item">
+                        <div>
+                            <strong class="truncate" title="${actionLabel}: ${target}">${actionLabel}: ${target}</strong>
+                            <div class="activity-meta">Boi: ${actor} | ${when}</div>
+                        </div>
+                        <div class="truncate" style="color: #999; font-size: 12px;" title="${item.reason || ''}">${item.reason || ''}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function loadActivity(page = 1) {
+            const token = localStorage.getItem('auth_token');
+            const role = localStorage.getItem('user_role');
+            if (!token || role !== 'admin') {
+                window.location.href = 'http://localhost:8000/web/admin/login.html';
+                return;
+            }
+
+            currentPage = page;
+
+            fetch(`http://localhost:8000/api/admin?action=admin-logs&page=${page}&limit=${pageSize}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    renderActivity(data.data || []);
+                    renderPagination(data.total_pages || 1);
+                } else {
+                    showAlert(data.message || 'Loi khi tai hoat dong', 'error');
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                showAlert('Loi khi tai hoat dong', 'error');
+            });
+        }
+
+        window.addEventListener('load', () => {
+            setActiveMenu();
+            loadActivity(1);
+        });
+    </script>
+</body>
+</html>

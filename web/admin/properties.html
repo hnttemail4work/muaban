@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Bất Động Sản</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+            overflow: hidden;
+            gap: 0;
+        }
+
+        .admin-sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .admin-sidebar h2 {
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-menu a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .logout-section {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding-top: 10px;
+            margin-left: -20px;
+            margin-right: -20px;
+            margin-bottom: -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,0,0,0.5);
+        }
+
+        .admin-sidebar .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .admin-content {
+            padding: 30px;
+            background: #f5f5f5;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h1 {
+            margin: 0 0 20px 0;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filter {
+            padding: 10px 20px;
+            border: none;
+            background: #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-filter.active {
+            background: #667eea;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #ddd;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #fafafa;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+        }
+
+        .icon-btn {
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 0 2px;
+        }
+
+        .icon-btn.view { color: #2196F3; }
+        .icon-btn.edit { color: #FF9800; }
+        .icon-btn.approve { color: #4CAF50; }
+        .icon-btn.reject { color: #ff9800; }
+        .icon-btn.delete { color: #f44336; }
+
+        .icon-btn:hover {
+            transform: scale(1.2) rotate(-15deg);
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: none;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="logo">🏠 RealEstate Admin</div>
+            <nav class="admin-menu">
+                <a href="./dashboard.html" class="menu-item" data-page="dashboard">📊 Dashboard</a>
+                <a href="./users.html" class="menu-item" data-page="users">👥 Người Dùng</a>
+                <a href="./approvals.html" class="menu-item" data-page="approvals">✅ Phê Duyệt</a>
+                <a href="./properties.html" class="menu-item" data-page="properties">🏢 Bất Động Sản</a>
+                <a href="./activity.html" class="menu-item" data-page="activity">📋 Hoạt Động</a>
+            </nav>
+            <div class="logout-section">
+                <button onclick="logout()" class="btn-logout">🚪 Đăng Xuất</button>
+            </div>
+        </aside>
+
+        <div class="admin-content">
+            <div class="section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1>🏢 Quản Lý Bất Động Sản</h1>
+                    <a href="./properties-form.html?mode=create" class="btn btn-primary">➕ Thêm Mới</a>
+                </div>
+
+                <div class="filters">
+                    <button class="btn-filter active" data-filter="all" onclick="filterByStatus('all')">📋 Tất Cả</button>
+                    <button class="btn-filter" data-filter="pending" onclick="filterByStatus('pending')">⏳ Chờ Duyệt</button>
+                    <button class="btn-filter" data-filter="approved" onclick="filterByStatus('approved')">✅ Đã Duyệt</button>
+                    <button class="btn-filter" data-filter="rejected" onclick="filterByStatus('rejected')">❌ Từ Chối</button>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                    <input type="text" id="searchKeyword" placeholder="🔍 Tìm kiếm..." style="flex: 1; min-width: 200px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <button onclick="searchProperties()" class="btn btn-secondary">🔍 Tìm</button>
+                    <button onclick="clearFilters()" class="btn btn-secondary">🔄 Xóa</button>
+                </div>
+
+                <div id="properties_list">
+                    <div style="text-align: center; padding: 40px; color: #999;">⏳ Đang tải dữ liệu...</div>
+                </div>
+                <div id="properties_pagination" class="pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/common.js"></script>
+    <script src="./js/properties/list.js"></script>
+    <script src="./js/properties/delete.js"></script>
+    <script src="./js/properties/filters.js"></script>
+
+    <script>
+        window.addEventListener('load', () => {
+            loadAdminSidebar('properties');
+            checkAuth();
+            loadProperties();
+        });
+    </script>
+</body>
+</html>

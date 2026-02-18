@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Bất Động Sản</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-title-section h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .detail-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .detail-back {
+            text-decoration: none;
+            color: #666;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .detail-back:hover {
+            color: #333;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0b7dda;
+        }
+
+        .btn-approve {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #45a049;
+        }
+
+        .btn-reject {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #da190b;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .detail-image {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .detail-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-section h3 {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 13px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .detail-description {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-description h3 {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .detail-description p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .detail-empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .error-message {
+            background: #ffebee;
+            border: 1px solid #e74c3c;
+            color: #c0392b;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .detail-container {
+                padding: 15px;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .detail-actions {
+                width: 100%;
+            }
+
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-image img {
+                height: 250px;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .detail-value {
+                text-align: left;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="admin_sidebar"></div>
+
+    <main class="main-content">
+        <div class="detail-container">
+            <a href="./properties.html" class="detail-back">← Quay lại danh sách</a>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div id="loading" class="loading">Đang tải dữ liệu...</div>
+
+            <div id="detailContent" style="display: none;">
+                <!-- Header with Title, Status and Actions -->
+                <div class="detail-header">
+                    <div class="detail-title-section">
+                        <h1 id="propertyTitle"></h1>
+                        <span id="propertyStatus" class="detail-status"></span>
+                    </div>
+                    <div class="detail-actions" id="actionButtons"></div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="detail-content">
+                    <!-- Image Section -->
+                    <div class="detail-image">
+                        <img id="propertyImage" src="" alt="Property">
+                    </div>
+
+                    <!-- Info Sections -->
+                    <div class="detail-sections">
+                        <!-- Basic Info -->
+                        <div class="detail-section">
+                            <h3>Thông Tin Cơ Bản</h3>
+                            <div class="detail-item">
+                                <span class="detail-label">Địa chỉ</span>
+                                <span class="detail-value" id="location"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Giá</span>
+                                <span class="detail-value" id="price"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Kỳ hạn</span>
+                                <span class="detail-value" id="term"></span>
+                            </div>
+                        </div>
+
+                        <!-- Property Details -->
+                        <div class="detail-section">
+                            <h3>Chi Tiết Bất Động Sản</h3>
+                            <div class="detail-item">
+                                <span class="detail-label">Loại</span>
+                                <span class="detail-value" id="landType"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Diện tích</span>
+                                <span class="detail-value" id="area"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Chiều dài</span>
+                                <span class="detail-value" id="length"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Chiều rộng</span>
+                                <span class="detail-value" id="width"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Tình trạng pháp lý</span>
+                                <span class="detail-value" id="legalStatus"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Mặt tiền</span>
+                                <span class="detail-value" id="frontage"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="detail-description" id="descriptionSection" style="display: none;">
+                    <h3>Mô Tả Chi Tiết</h3>
+                    <p id="description"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/common.js"></script>
+    <script>
+        let currentProperty = null;
+
+        // Get property ID from URL
+        function getPropertyId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // Load property detail
+        async function loadPropertyDetail() {
+            const propertyId = getPropertyId();
+            if (!propertyId) {
+                showError('ID bất động sản không hợp lệ');
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`http://localhost:8000/api/admin?action=get-property&property_id=${propertyId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    showError('Lỗi kết nối API: ' + response.status);
+                    return;
+                }
+
+                const data = await response.json();
+                if (data.status === 'error') {
+                    showError(data.error || data.message);
+                    return;
+                }
+
+                currentProperty = data.data;
+                renderDetail();
+                document.getElementById('detailContent').style.display = 'block';
+                document.getElementById('loading').style.display = 'none';
+            } catch (error) {
+                console.error('Load detail error:', error);
+                showError('Lỗi khi tải dữ liệu: ' + error.message);
+            }
+        }
+
+        // Render detail view
+        function renderDetail() {
+            const prop = currentProperty;
+
+            // Title and Status
+            document.getElementById('propertyTitle').textContent = prop.title;
+            const statusEl = document.getElementById('propertyStatus');
+            statusEl.textContent = getStatusLabel(prop.status);
+            statusEl.className = 'detail-status status-' + prop.status;
+
+            // Image
+            const imgEl = document.getElementById('propertyImage');
+            if (prop.image_url) {
+                imgEl.src = prop.image_url;
+                imgEl.alt = prop.title;
+            } else {
+                imgEl.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="350"%3E%3Crect fill="%23f0f0f0" width="400" height="350"/%3E%3Ctext x="50%25" y="50%25" font-size="48" fill="%23ccc" text-anchor="middle" dominant-baseline="middle"%3E🏠%3C/text%3E%3C/svg%3E';
+            }
+
+            // Basic Info
+            document.getElementById('location').textContent = prop.location || '-';
+            document.getElementById('price').textContent = formatCurrency(prop.price);
+            document.getElementById('term').textContent = getTermLabel(prop.term);
+
+            // Property Details
+            document.getElementById('landType').textContent = getLandTypeLabel(prop.land_type);
+            document.getElementById('area').textContent = (prop.area || 0) + ' m²';
+            document.getElementById('length').textContent = prop.length ? prop.length + ' m' : '-';
+            document.getElementById('width').textContent = prop.width ? prop.width + ' m' : '-';
+            document.getElementById('legalStatus').textContent = getLegalStatusLabel(prop.legal_status);
+            document.getElementById('frontage').textContent = prop.frontage ? prop.frontage + ' m' : '-';
+
+            // Description
+            if (prop.description) {
+                document.getElementById('description').textContent = prop.description;
+                document.getElementById('descriptionSection').style.display = 'block';
+            } else {
+                document.getElementById('descriptionSection').style.display = 'none';
+            }
+
+            // Action buttons
+            renderActionButtons();
+        }
+
+        // Render action buttons based on status
+        function renderActionButtons() {
+            const container = document.getElementById('actionButtons');
+            const prop = currentProperty;
+            let html = '';
+
+            // Edit button
+            html += `<a href="./properties-form.html?mode=edit&id=${prop.id}" class="action-btn btn-edit">✏️ Chỉnh sửa</a>`;
+
+            // Approve button (if pending)
+            if (prop.status === 'pending') {
+                html += `<button class="action-btn btn-approve" onclick="approveProperty()">✓ Duyệt</button>`;
+            }
+
+            // Reject button (if pending or approved)
+            if (prop.status === 'pending' || prop.status === 'approved') {
+                html += `<button class="action-btn btn-reject" onclick="rejectProperty()">✗ Từ chối</button>`;
+            }
+
+            // Delete button
+            html += `<button class="action-btn btn-delete" onclick="deleteProperty()">🗑️ Xóa</button>`;
+
+            container.innerHTML = html;
+        }
+
+        // Approve property
+        async function approveProperty() {
+            if (!confirm('Bạn chắc chắn muốn duyệt bất động sản này?')) return;
+
+            try {
+                const result = await apiCall('approve', 'POST', {
+                    property_id: currentProperty.id
+                });
+
+                if (result.error) {
+                    showAlert('❌ ' + result.error, 'error');
+                } else {
+                    showAlert('✅ Duyệt bất động sản thành công!', 'success');
+                    currentProperty.status = 'approved';
+                    renderDetail();
+                }
+            } catch (error) {
+                console.error('Approve error:', error);
+                showAlert('❌ Lỗi: ' + error.message, 'error');
+            }
+        }
+
+        // Reject property
+        async function rejectProperty() {
+            if (!confirm('Bạn chắc chắn muốn từ chối bất động sản này?')) return;
+
+            try {
+                const result = await apiCall('reject', 'POST', {
+                    property_id: currentProperty.id
+                });
+
+                if (result.error) {
+                    showAlert('❌ ' + result.error, 'error');
+                } else {
+                    showAlert('✅ Từ chối bất động sản thành công!', 'success');
+                    currentProperty.status = 'rejected';
+                    renderDetail();
+                }
+            } catch (error) {
+                console.error('Reject error:', error);
+                showAlert('❌ Lỗi: ' + error.message, 'error');
+            }
+        }
+
+        // Delete property
+        async function deleteProperty() {
+            if (!confirm('Bạn chắc chắn muốn xóa bất động sản này? Hành động này không thể hoàn tác.')) return;
+
+            try {
+                const result = await apiCall('delete-property', 'DELETE', {
+                    property_id: currentProperty.id
+                });
+
+                if (result.error) {
+                    showAlert('❌ ' + result.error, 'error');
+                } else {
+                    showAlert('✅ Xóa bất động sản thành công!', 'success');
+                    setTimeout(() => {
+                        window.location.href = './properties.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showAlert('❌ Lỗi: ' + error.message, 'error');
+            }
+        }
+
+        // Helper functions
+        function getStatusLabel(status) {
+            const labels = {
+                pending: 'Chờ duyệt',
+                approved: 'Đã duyệt',
+                rejected: 'Từ chối'
+            };
+            return labels[status] || status;
+        }
+
+        function getTermLabel(term) {
+            return term === 'sale' ? 'Bán' : term === 'rent' ? 'Cho thuê' : term;
+        }
+
+        function getLandTypeLabel(type) {
+            const labels = {
+                residential: 'Dân Cư',
+                commercial: 'Thương Mại',
+                industrial: 'Công Nghiệp'
+            };
+            return labels[type] || type;
+        }
+
+        function getLegalStatusLabel(status) {
+            const labels = {
+                owned: 'Sở Hữu',
+                lease: 'Thuê'
+            };
+            return labels[status] || status;
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = '❌ ' + message;
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadAdminSidebar('properties');
+            checkAuth();
+            loadPropertyDetail();
+        });
+    </script>
+</body>
+</html>

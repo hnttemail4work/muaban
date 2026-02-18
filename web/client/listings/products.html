@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Bất Động Sản</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            color: #667eea;
+            margin: 0;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+            color: #666;
+        }
+
+        .user-info p:first-child {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .user-info p:last-child {
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .filters-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .filters-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .search-btn, .reset-btn {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .reset-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .results-info {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .property-image .image-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+
+        .property-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .property-content {
+            padding: 20px;
+        }
+
+        .property-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            word-wrap: break-word;
+            word-break: break-word;
+            min-height: 38px;
+        }
+
+        .property-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 6px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        .feature-value {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .property-location {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .property-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .view-btn {
+            flex: 1;
+            padding: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .contact-btn {
+            flex: 1;
+            padding: 8px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 18px;
+            color: #999;
+        }
+
+        .loading::after {
+            content: '';
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ddd;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .no-properties {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+            font-size: 18px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .user-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                justify-content: stretch;
+            }
+
+            .search-btn, .reset-btn {
+                flex: 1;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <h1>🏠 RealEstate Market</h1>
+            <div class="user-section">
+                <div class="user-info">
+                    <p id="user_name">User</p>
+                    <p id="user_email">email@example.com</p>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Đăng Xuất</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters-card">
+            <div class="filters-title">🔍 Bộ Lọc Tìm Kiếm</div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Tìm kiếm tiêu đề:</label>
+                    <input type="text" id="search" placeholder="Nhập tiêu đề...">
+                </div>
+                <div class="filter-group">
+                    <label>Địa chỉ:</label>
+                    <input type="text" id="location" placeholder="Nhập địa chỉ...">
+                </div>
+                <div class="filter-group">
+                    <label>Giá tối thiểu (VND):</label>
+                    <input type="number" id="price_min" placeholder="VD: 1000000">
+                </div>
+                <div class="filter-group">
+                    <label>Giá tối đa (VND):</label>
+                    <input type="number" id="price_max" placeholder="VD: 10000000">
+                </div>
+                <div class="filter-group">
+                    <label>Loại đất:</label>
+                    <select id="land_type">
+                        <option value="">-- Tất cả --</option>
+                        <option value="residential">Dân Cư</option>
+                        <option value="commercial">Thương Mại</option>
+                        <option value="industrial">Công Nghiệp</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Pháp lý sử dụng:</label>
+                    <select id="legal_status">
+                        <option value="">-- Tất cả --</option>
+                        <option value="owned">Sở Hữu</option>
+                        <option value="lease">Thuê</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-buttons">
+                <button class="reset-btn" onclick="resetFilters()">🔄 Xóa Bộ Lọc</button>
+                <button class="search-btn" onclick="filterProperties()">🔍 Tìm Kiếm</button>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="results-info">
+            Tổng cộng: <span id="properties_count">0</span> bất động sản
+        </div>
+
+        <!-- Properties Grid -->
+        <div id="properties_list" class="properties-grid">
+            <div class="loading">Đang tải bất động sản...</div>
+        </div>
+    </div>
+
+    <script>
+        // Auth check
+        if (!localStorage.getItem('auth_token')) {
+            window.location.href = '../auth/login.html';
+        }
+
+        // Display user info
+        const userName = localStorage.getItem('user_name') || 'User';
+        const userEmail = localStorage.getItem('user_email') || 'email@example.com';
+        document.getElementById('user_name').textContent = userName;
+        document.getElementById('user_email').textContent = userEmail;
+
+        let allProperties = [];
+
+        // Load properties on page load
+        loadProperties();
+
+        function loadProperties() {
+            const token = localStorage.getItem('auth_token');
+            
+            fetch('http://localhost:8000/api/properties', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Filter only approved properties
+                    allProperties = (data.data || []).filter(p => p.approval_status === 'approved');
+                    displayProperties(allProperties);
+                } else {
+                    showNoProperties('❌ Lỗi khi tải dữ liệu');
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                showNoProperties('❌ Không kết nối được tới server');
+            });
+        }
+
+        function displayProperties(properties) {
+            document.getElementById('properties_count').textContent = properties.length;
+
+            if (properties.length === 0) {
+                showNoProperties('📭 Không tìm thấy bất động sản nào');
+                return;
+            }
+
+            let html = '';
+            properties.forEach(prop => {
+                const price = new Intl.NumberFormat('vi-VN', { 
+                    style: 'currency', 
+                    currency: 'VND',
+                    minimumFractionDigits: 0 
+                }).format(prop.price);
+
+                html += `
+                    <div class="property-card">
+                        <div class="property-image">
+                            ${prop.image_url ? `<img src="${prop.image_url}" alt="${prop.title}" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">` : ''}
+                            <div class="image-fallback">🏠</div>
+                        </div>
+                        <div class="property-content">
+                            <div class="property-title">${prop.title}</div>
+                            <div class="property-price">${price}</div>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <div>📏</div>
+                                    <div class="feature-value">${prop.area || 0}m²</div>
+                                </div>
+                                <div class="feature">
+                                    <div>🛏️</div>
+                                    <div class="feature-value">${prop.bedrooms || 0}</div>
+                                </div>
+                                <div class="feature">
+                                    <div>🚿</div>
+                                    <div class="feature-value">${prop.bathrooms || 0}</div>
+                                </div>
+                            </div>
+                            <div class="property-location">
+                                📍 ${prop.location}
+                            </div>
+                            <div class="property-footer">
+                                <button class="view-btn" onclick="viewDetail(${prop.id})">Xem Chi Tiết</button>
+                                <button class="contact-btn" onclick="contactAgent(${prop.id})">📞 Liên Hệ</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('properties_list').innerHTML = html;
+        }
+
+        function showNoProperties(message) {
+            document.getElementById('properties_list').innerHTML = `<div class="no-properties"><div class="empty-icon">📭</div>${message}</div>`;
+        }
+
+        function filterProperties() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const location = document.getElementById('location').value.toLowerCase();
+            const priceMin = parseInt(document.getElementById('price_min').value) || 0;
+            const priceMax = parseInt(document.getElementById('price_max').value) || Infinity;
+            const landType = document.getElementById('land_type').value;
+            const legalStatus = document.getElementById('legal_status').value;
+
+            let filtered = allProperties.filter(p => {
+                const titleMatch = p.title.toLowerCase().includes(search);
+                const locationMatch = p.location.toLowerCase().includes(location);
+                const priceMatch = p.price >= priceMin && p.price <= priceMax;
+                const landTypeMatch = !landType || p.land_type === landType;
+                const legalStatusMatch = !legalStatus || p.legal_status === legalStatus;
+                return titleMatch && locationMatch && priceMatch && landTypeMatch && legalStatusMatch;
+            });
+
+            displayProperties(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('search').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('price_min').value = '';
+            document.getElementById('price_max').value = '';
+            document.getElementById('land_type').value = '';
+            document.getElementById('legal_status').value = '';
+            displayProperties(allProperties);
+        }
+
+        function viewDetail(propertyId) {
+            sessionStorage.setItem('selectedPropertyId', propertyId);
+            window.location.href = '../detail/detail.html';
+        }
+
+        function contactAgent(propertyId) {
+            alert('📞 Chức năng liên hệ sẽ được cập nhật sớm!');
+        }
+
+        function logout() {
+            if (confirm('Bạn chắc muốn đăng xuất?')) {
+                localStorage.clear();
+                window.location.href = '../auth/login.html';
+            }
+        }
+    </script>
+</body>
+</html>
